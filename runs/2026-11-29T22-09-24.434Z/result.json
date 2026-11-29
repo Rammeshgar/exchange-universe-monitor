@@ -1,0 +1,32 @@
+{
+  "id": "2026-11-29T22-09-24.434Z",
+  "suite": "smoke",
+  "trigger": "manual",
+  "started": "2026-11-29T22:09:24.434Z",
+  "durationMs": 61773,
+  "status": "Fail",
+  "artifacts": [
+    "failure.png"
+  ],
+  "checks": [
+    {
+      "name": "Live app and Shiny session",
+      "status": "Pass",
+      "detail": "HTTP 200. Exchange Universe loaded and Shiny bound the chart output.",
+      "ms": 5638
+    },
+    {
+      "name": "Currency history chart",
+      "status": "Fail",
+      "detail": "Currency API quota exhausted (observed in app). page.waitForFunction: Timeout 30000ms exceeded.",
+      "ms": 30013
+    },
+    {
+      "name": "EUR → HUF conversion updates correctly",
+      "status": "Fail",
+      "detail": "Currency API quota exhausted (observed in app). page.waitForFunction: Timeout 25000ms exceeded.",
+      "ms": 25128
+    }
+  ],
+  "runUrl": "https://github.com/Rammeshgar/exchange-universe-monitor/actions/runs/46316127316"
+}
