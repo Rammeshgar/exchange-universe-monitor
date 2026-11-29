@@ -26,12 +26,45 @@ const quotaRun = makeRun('Fail', 'Currency API quota exhausted (observed in app)
 const otherRun = makeRun('Fail', 'Unrelated test failure');
 const recovery = makeRun('Pass', 'Rate data loaded');
 
+async function checkDialogDismissal(page, trigger, dialogId) {
+  const button = page.locator(trigger);
+  const dialog = page.locator(dialogId);
+  await button.click();
+  await dialog.waitFor({ state: 'visible' });
+  const bounds = await dialog.boundingBox();
+  const outside = { x: 2, y: 2 };
+  assert.ok(bounds.x > outside.x || bounds.y > outside.y, 'A visible backdrop is available');
+  // Clicking a dialog's own padding is not a backdrop click.
+  await page.mouse.click(bounds.x + 7, bounds.y + 7);
+  assert.equal(await dialog.isVisible(), true);
+  // Dragging from inside the dialog to its backdrop does not dismiss it.
+  await page.mouse.move(bounds.x + 7, bounds.y + 7);
+  await page.mouse.down();
+  await page.mouse.move(outside.x, outside.y, { steps: 5 });
+  await page.mouse.up();
+  assert.equal(await dialog.isVisible(), true);
+  await page.mouse.click(outside.x, outside.y);
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(await button.evaluate(el => document.activeElement === el), true);
+  await button.click();
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await button.click();
+  await dialog.locator('.modal-close').click();
+  await dialog.waitFor({ state: 'hidden' });
+  if (page.viewportSize().width < 500) {
+    await button.click();
+    await page.touchscreen.tap(outside.x, outside.y);
+    await dialog.waitFor({ state: 'hidden' });
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
     const html = (await fs.readFile(path.join(root, 'dashboard/index.html'), 'utf8')).replace('<body>', '<body data-hosted="true">');
     for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 390, height: 844 }]) {
-      const page = await browser.newPage({ viewport });
+      const page = await browser.newPage({ viewport, hasTouch: viewport.width < 500 });
       let latest = quotaRun;
       await page.route('https://monitor.test/**', async route => {
         const file = new URL(route.request().url()).pathname.slice(1);
@@ -51,6 +84,8 @@ const recovery = makeRun('Pass', 'Rate data loaded');
       await page.locator('#incident-evidence').click();
       assert.match(await page.locator('#run-detail').textContent(), /quota exhausted/);
       await page.locator('#run-dialog .modal-close').click();
+      await checkDialogDismissal(page, '#incident-evidence', '#run-dialog');
+      await checkDialogDismissal(page, '#controls-btn', '#controls-dialog');
       await page.locator('#theme-btn').click();
       assert.equal(await page.locator('#incident-notice').isVisible(), true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -64,7 +99,7 @@ const recovery = makeRun('Pass', 'Rate data loaded');
       await page.waitForFunction(() => document.querySelector('[data-lane="smoke"] .status-caption')?.textContent === 'PASSING');
       assert.equal(await page.locator('#incident-notice').isVisible(), false);
       await page.close();
-      console.log(`${viewport.width}x${viewport.height}: quota, evidence, both themes, unrelated failure and recovery passed`);
+      console.log(`${viewport.width}x${viewport.height}: quota, evidence, dialog backdrop/drag/Escape/close/focus, both themes, unrelated failure and recovery passed`);
     }
   } finally {
     await browser.close();

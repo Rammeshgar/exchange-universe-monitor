@@ -466,6 +466,24 @@ byId('controls-btn').addEventListener('click', () => controls.showModal());
 for (const dialog of [details, controls]) {
     const close = dialog.querySelector('.modal-close');
     close.addEventListener('click', event => { event.preventDefault(); dialog.close(); });
+    // Native modal backdrops target the dialog element; its own padding does too.
+    const isBackdrop = event => {
+        if (event.target !== dialog) return false;
+        const bounds = dialog.getBoundingClientRect();
+        return event.clientX < bounds.left || event.clientX >= bounds.right ||
+            event.clientY < bounds.top || event.clientY >= bounds.bottom;
+    };
+    let backdropPressed = false;
+    dialog.addEventListener('pointerdown', event => {
+        backdropPressed = event.isPrimary && event.button === 0 && isBackdrop(event);
+    });
+    dialog.addEventListener('pointercancel', () => { backdropPressed = false; });
+    dialog.addEventListener('click', event => {
+        const dismiss = backdropPressed && isBackdrop(event);
+        backdropPressed = false;
+        if (dismiss && dialog.open) dialog.close();
+    });
+    dialog.addEventListener('close', () => { backdropPressed = false; });
 }
 for (const button of matrixButtons) button.addEventListener('click', () => setMode(button.dataset.mode));
 for (const id of ['start-date', 'end-date']) byId(id).addEventListener('change', renderHistory);
