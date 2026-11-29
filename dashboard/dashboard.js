@@ -93,6 +93,15 @@ function monitoringDelayed() {
     });
 }
 
+function updateIncidentNotice() {
+    const latest = state.runs[0];
+    const quota = state.connected && latest?.status === 'Fail' && latest.checks.some(check =>
+        check.status === 'Fail' && typeof check.detail === 'string' && check.detail.startsWith('Currency API quota exhausted (observed in app).'));
+    const notice = byId('incident-notice');
+    notice.hidden = !quota;
+    if (quota) byId('incident-evidence').onclick = () => openRun(latest.id);
+}
+
 function updateCards() {
     for (const lane of lanes) {
         const card = cards.get(lane.key);
@@ -156,6 +165,7 @@ function updateCards() {
     system.textContent = label;
     system.className = warning ? 'degraded' : collecting ? '' : 'operational';
     byId('global-led').className = 'status-led ' + (warning ? 'led-fail' : collecting ? '' : 'led-pass');
+    updateIncidentNotice();
 }
 
 function midnight(value) {

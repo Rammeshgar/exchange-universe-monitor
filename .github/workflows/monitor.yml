@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
     - cron: '13 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'dashboard/**'
+      - 'monitor.cjs'
+      - '.github/workflows/monitor.yml'
   workflow_dispatch:
     inputs:
       suite:

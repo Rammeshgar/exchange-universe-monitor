@@ -29,6 +29,8 @@
     --good-bg: #e6f3ea;
     --bad: #9b2d3b;
     --bad-bg: #f9eaec;
+    --notice: #70450d;
+    --notice-bg: #f5e3c6;
     --chart-grid: #bfb9ad;
     --chart-grid-3d: #a8a3ac;
     --chart-selection: rgba(7, 92, 134, .14);
@@ -56,6 +58,8 @@
     --good-bg: #153430;
     --bad: #fcaab0;
     --bad-bg: #381f2a;
+    --notice: #ffd193;
+    --notice-bg: #33291f;
     --chart-grid: #304368;
     --chart-grid-3d: #435880;
     --chart-selection: rgba(153, 129, 255, .22);
@@ -209,6 +213,25 @@ h1, h2, h3, p { margin-block-start: 0; }
     gap: 16px;
     padding-block: 18px 20px;
 }
+
+.incident-notice {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    min-width: 0;
+    padding: 9px 14px;
+    border: 1px solid color-mix(in srgb, var(--notice) 38%, var(--line));
+    border-left: 3px solid var(--notice);
+    border-radius: 9px;
+    color: var(--notice);
+    background: var(--notice-bg);
+}
+.incident-notice strong { display: block; font-size: 13px; }
+.incident-notice p { margin: 2px 0 0; color: var(--text); font-size: 12px; }
+.incident-evidence { padding: 3px 0; border: 0; background: transparent; color: var(--notice); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .cards-column { display: grid; grid-template-rows: auto repeat(3, 1fr); gap: 9px; min-width: 0; }
 
@@ -490,6 +513,8 @@ h1, h2, h3, p { margin-block-start: 0; }
 
 @media (min-width: 940px) and (min-height: 680px) {
     .dashboard-layout { height: min(calc(100svh - 77px), 890px); grid-template-rows: minmax(0, 1fr); }
+    .dashboard-layout:has(.incident-notice:not([hidden])) { height: auto; min-height: min(calc(100svh - 77px), 890px); grid-template-rows: auto minmax(0, 1fr); }
+    .dashboard-layout:has(.incident-notice:not([hidden])) .cards-column { grid-template-rows: auto repeat(3, minmax(min-content, 1fr)); }
     .cards-column { min-height: 0; grid-template-rows: auto repeat(3, minmax(0, 1fr)); }
     .chart-container, .table-container { height: auto; min-height: 330px; flex: 1 1 0; }
 }

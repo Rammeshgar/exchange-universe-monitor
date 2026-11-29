@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Exchange Universe Status Monitoring</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="dashboard.css?v=20261129">
     <script defer src="assets/echarts.js"></script>
     <script defer src="assets/echarts-gl.js"></script>
     <script defer src="assets/three.js"></script>
     <script defer src="charts.js?v=20261115"></script>
-    <script defer src="dashboard.js?v=20261115"></script>
+    <script defer src="dashboard.js?v=20261129"></script>
 </head>
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -34,6 +34,13 @@
     </header>
 
     <main class="dashboard-layout">
+        <aside class="incident-notice" id="incident-notice" role="status" hidden>
+            <div>
+                <strong>Known incident · Currency API quota exhausted</strong>
+                <p>The app reports its provider request allowance has been reached. Rate-dependent checks can fail; results remain recorded as observed.</p>
+            </div>
+            <button type="button" class="incident-evidence" id="incident-evidence">View latest evidence ↗</button>
+        </aside>
         <aside class="cards-column" aria-label="Latest check status">
             <div class="checks-heading">
                 <h2>Production checks</h2>

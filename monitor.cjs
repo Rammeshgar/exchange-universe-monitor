@@ -12,6 +12,8 @@ const runPath = path.join(__dirname, 'runs', started.toISOString().replaceAll(':
 const checks = [];
 const errors = [];
 const artifacts = [];
+const quotaMessage = "The provider's request allowance has been reached.";
+const currencyDataChecks = new Set(['Currency history chart', 'EUR → HUF conversion updates correctly', 'Comparison data and CSV export']);
 let browser;
 let page;
 
@@ -26,7 +28,11 @@ async function check(name, task) {
     checks.push({ name, status: 'Pass', detail: await task(), ms: Math.round(performance.now() - start) });
     return true;
   } catch (error) {
-    checks.push({ name, status: 'Fail', detail: String(error.message).split('\n')[0], ms: Math.round(performance.now() - start) });
+    const detail = String(error.message).split('\n')[0];
+    // Only classify a failed data check when the production UI explicitly reports a quota incident.
+    const quotaObserved = currencyDataChecks.has(name) && page &&
+      await page.getByText(quotaMessage, { exact: false }).first().isVisible().catch(() => false);
+    checks.push({ name, status: 'Fail', detail: quotaObserved ? `Currency API quota exhausted (observed in app). ${detail}` : detail, ms: Math.round(performance.now() - start) });
     errors.push({ check: name, message: String(error.message) });
     if (!artifacts.includes('failure.png')) await capture('failure.png');
     return false;

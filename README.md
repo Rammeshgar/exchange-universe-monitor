@@ -12,7 +12,9 @@ Synthetic browser monitoring for the [Exchange Universe currency atlas](https://
 
 GitHub Actions runs Smoke every 15 minutes and Regression hourly. The public dashboard refreshes once a minute and offers the latest 200 runs, check details, screenshots from completed browser checkpoints and failures when available, downloads, and links to the matching Actions runs. GitHub schedules can start late.
 
-Run either suite from **Actions → Exchange Universe monitoring → Run workflow**. The workflow saves recent results on the `monitor-data` branch and deploys the dashboard to GitHub Pages, including when a check fails. The browser uses the live app's public test paths.
+If a failed currency-data check observes the app's explicit provider-quota message, the dashboard explains the dependency incident and links to its recorded evidence. The notice is based on the latest run, not a hard-coded date; it disappears when the latest run no longer reports that condition. Failures and recovery alerts remain unchanged.
+
+Run either suite from **Actions → Exchange Universe monitoring → Run workflow**. A change to the dashboard or browser runner on `main` also triggers a Smoke run and republishes the site. The workflow saves recent results on the `monitor-data` branch and deploys the dashboard to GitHub Pages, including when a check fails. The browser uses the live app's public test paths.
 
 For hosted alerts, set the `MAIL_SERVER_ADDRESS`, `MAIL_SERVER_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_SENDER_ADDRESS`, and `MAIL_RECIPIENT_ADDRESS` repository Actions secrets. The SMTP step handles failure, reminder, and recovery independently for each suite. Optional Actions variables `ALERT_TIMEZONE`, `ALERT_START_HOUR`, and `ALERT_END_HOUR` control the failure notification window.
 
