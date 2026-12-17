@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-17T20-39-06.482Z",
+  "suite": "smoke",
+  "trigger": "scheduled",
+  "started": "2026-12-17T20:39:06.482Z",
+  "durationMs": 15024,
+  "status": "Pass",
+  "artifacts": [
+    "explore.jpg",
+    "conversion.jpg"
+  ],
+  "checks": [
+    {
+      "name": "Live app and Shiny session",
+      "status": "Pass",
+      "detail": "HTTP 202. Exchange Universe loaded and Shiny bound the chart output.",
+      "ms": 9727
+    },
+    {
+      "name": "Currency history chart",
+      "status": "Pass",
+      "detail": "3 chart series contain numeric data and a rendering surface is present.",
+      "ms": 3691
+    },
+    {
+      "name": "EUR → HUF conversion updates correctly",
+      "status": "Pass",
+      "detail": "100 EUR → 36624.13 HUF. 200 EUR → 73248.26 HUF. Doubling check passed within rounding tolerance.",
+      "ms": 1227
+    }
+  ],
+  "runUrl": "https://github.com/Rammeshgar/exchange-universe-monitor/actions/runs/50152296728"
+}
