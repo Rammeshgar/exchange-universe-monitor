@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-21T08-47-29.206Z",
+  "suite": "regression",
+  "trigger": "scheduled",
+  "started": "2026-12-21T08:47:29.206Z",
+  "durationMs": 14356,
+  "status": "Pass",
+  "artifacts": [
+    "explore.jpg",
+    "conversion.jpg",
+    "atlas.jpg",
+    "data.jpg"
+  ],
+  "checks": [
+    {
+      "name": "Live app and Shiny session",
+      "status": "Pass",
+      "detail": "HTTP 202. Exchange Universe loaded and Shiny bound the chart output.",
+      "ms": 8596
+    },
+    {
+      "name": "Currency history chart",
+      "status": "Pass",
+      "detail": "3 chart series contain numeric data and a rendering surface is present.",
+      "ms": 3549
+    },
+    {
+      "name": "EUR → HUF conversion updates correctly",
+      "status": "Pass",
+      "detail": "100 EUR → 36608.13 HUF. 200 EUR → 73216.27 HUF. Doubling check passed within rounding tolerance.",
+      "ms": 695
+    },
+    {
+      "name": "Interactive currency atlas",
+      "status": "Pass",
+      "detail": "241 interactive country shapes loaded. Expanded map opened and returned to its panel.",
+      "ms": 340
+    },
+    {
+      "name": "Comparison data and CSV export",
+      "status": "Pass",
+      "detail": "Comparison table populated. CSV export contained 3 data rows.",
+      "ms": 776
+    }
+  ],
+  "runUrl": "https://github.com/Rammeshgar/exchange-universe-monitor/actions/runs/50763259046"
+}
