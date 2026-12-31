@@ -1,9 +1,9 @@
 {
-  "id": "2026-11-27T18-54-46.697Z",
+  "id": "2026-12-31T16-20-12.891Z",
   "suite": "regression",
   "trigger": "scheduled",
-  "started": "2026-11-27T18:54:46.697Z",
-  "durationMs": 86205,
+  "started": "2026-12-31T16:20:12.891Z",
+  "durationMs": 85647,
   "status": "Fail",
   "artifacts": [
     "failure.png",
@@ -14,32 +14,32 @@
       "name": "Live app and Shiny session",
       "status": "Pass",
       "detail": "HTTP 202. Exchange Universe loaded and Shiny bound the chart output.",
-      "ms": 10318
+      "ms": 9513
     },
     {
       "name": "Currency history chart",
       "status": "Fail",
-      "detail": "page.waitForFunction: Timeout 30000ms exceeded.",
-      "ms": 30005
+      "detail": "Currency API quota exhausted (observed in app). page.waitForFunction: Timeout 30000ms exceeded.",
+      "ms": 30014
     },
     {
       "name": "EUR → HUF conversion updates correctly",
       "status": "Fail",
-      "detail": "page.waitForFunction: Timeout 25000ms exceeded.",
-      "ms": 25118
+      "detail": "Currency API quota exhausted (observed in app). page.waitForFunction: Timeout 25000ms exceeded.",
+      "ms": 25137
     },
     {
       "name": "Interactive currency atlas",
       "status": "Pass",
       "detail": "241 interactive country shapes loaded. Expanded map opened and returned to its panel.",
-      "ms": 267
+      "ms": 310
     },
     {
       "name": "Comparison data and CSV export",
       "status": "Fail",
-      "detail": "page.waitForFunction: Timeout 20000ms exceeded.",
-      "ms": 20077
+      "detail": "Currency API quota exhausted (observed in app). page.waitForFunction: Timeout 20000ms exceeded.",
+      "ms": 20069
     }
   ],
-  "runUrl": "https://github.com/Rammeshgar/exchange-universe-monitor/actions/runs/46052858213"
+  "runUrl": "https://github.com/Rammeshgar/exchange-universe-monitor/actions/runs/52998347175"
 }
